@@ -1,6 +1,6 @@
+
 // GEP1316 Ödev 6 - script.js
 // Üç etkileşim: (1) karanlık/aydınlık mod, (2) form doğrulama, (3) D20 zar atma.
-// NOT: "Açıklama:" satırlarını teslim etmeden önce kendi cümlelerinle yeniden yaz.
 
 'use strict';
 
@@ -34,7 +34,9 @@ function initThemeToggle() {
   });
   applyTheme();
 }
-// Açıklama: (kendi cümlenle yaz) Düğmeye basınca isDark değişkeni tersine döner ve body'ye "dark" sınıfı eklenip kaldırılır.
+
+// Açıklama: Butona bastığımda isDark değişkeni true veya false olarak değişir.
+// Buna göre sayfanın dark modu açılır veya kapanır.
 
 /* ---------- 2) Form doğrulama ---------- */
 function initFormValidation() {
@@ -47,7 +49,7 @@ function initFormValidation() {
   status.id = 'form-status';
   status.setAttribute('role', 'alert');
   form.appendChild(status);
-  form.setAttribute('novalidate', ''); // tarayıcının standart uyarısı yerine kendi mesajlarımız çıksın
+  form.setAttribute('novalidate', '');
 
   function checkName(value) {
     if (value === '') return 'Please type your name so I know who is writing.';
@@ -89,7 +91,7 @@ function initFormValidation() {
   });
 
   function showError(f, message) {
-    f.box.textContent = message; // textContent: girdi HTML olarak çalışmaz
+    f.box.textContent = message;
     f.input.classList.toggle('invalid', message !== '');
     f.input.setAttribute('aria-invalid', message !== '' ? 'true' : 'false');
   }
@@ -102,7 +104,7 @@ function initFormValidation() {
   });
 
   form.addEventListener('submit', function (event) {
-    event.preventDefault(); // veri hiçbir yere gönderilmez / kaydedilmez
+    event.preventDefault();
     let allValid = true;
     let firstInvalid = null;
 
@@ -128,7 +130,10 @@ function initFormValidation() {
     form.reset();
   });
 }
-// Açıklama: (kendi cümlenle yaz) Form gönderilmeden önce üç alanı kontrol eder, hata varsa mesaj gösterir ve gönderimi durdurur.
+
+// Açıklama: Form gönderildiğinde bütün alanları kontrol eder.
+// Eksik veya hatalı bir bilgi varsa ilgili alanın altında uyarı gösterir
+// ve formun gönderilmesini engeller.
 
 /* ---------- 3) Kendi seçimim: D20 zar atma ---------- */
 function initDiceRoller() {
@@ -148,12 +153,12 @@ function initDiceRoller() {
   result.textContent = 'Press the button to roll.';
 
   box.append(title, button, result);
-  document.getElementById('skills').after(box); // "Player card" bölümünden hemen sonra
+  document.getElementById('skills').after(box);
 
   let rollCount = 0;
 
   button.addEventListener('click', function () {
-    const roll = Math.floor(Math.random() * 20) + 1; // 1-20 arası
+    const roll = Math.floor(Math.random() * 20) + 1;
     rollCount += 1;
     let note = '';
     if (roll === 20) {
@@ -166,7 +171,9 @@ function initDiceRoller() {
     result.textContent = 'Roll #' + rollCount + ': ' + roll + '.' + note;
   });
 }
-// Açıklama: (kendi cümlenle yaz) Düğmeye her basışta 1-20 arası rastgele sayı üretir, sayıya göre mesaj yazar ve atış sayısını sayar.
+
+// Açıklama: Zar butonuna her bastığımda 1 ile 20 arasında rastgele bir sayı gelir.
+// Kaç kere zar attığımı da sayar ve gelen sayıya göre farklı bir mesaj gösterir.
 
 document.addEventListener('DOMContentLoaded', function () {
   initThemeToggle();
