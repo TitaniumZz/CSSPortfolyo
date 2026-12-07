@@ -147,8 +147,8 @@ function initFormValidation() {
 }
 
 // Açıklama: Form gönderildiğinde bütün alanları kontrol eder.
-// Eksik veya hatalı bir bilgi varsa ilgili alanın altında uyarı gösterir
-// ve formun gönderilmesini engeller.
+// Eksik veya hatalı bir bilgi varsa ilgili alanın altında uyarı gösterir.
+// Her şey doğruysa veri hiçbir yere gönderilmez, sadece teşekkür mesajı gösterilir.
 
 /* ---------- 3) Kendi seçimim: D20 zar atma ---------- */
 function initDiceRoller() {
