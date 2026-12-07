@@ -27,6 +27,8 @@ function initThemeToggle() {
     button.setAttribute('aria-pressed', String(isDark));
     try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
   }
+  // Açıklama: Seçilen temayı sayfaya uygular, butonun yazısını değiştirir
+  // ve kullanıcının tema tercihini daha sonra kullanmak için kaydeder.
 
   button.addEventListener('click', function () {
     isDark = !isDark;
@@ -55,22 +57,31 @@ function initFormValidation() {
     if (value === '') return 'Please type your name so I know who is writing.';
     return '';
   }
+  // Açıklama: İsim alanının boş olup olmadığını kontrol eder.
+  // Boşsa uyarı mesajı, doluysa boş metin döndürür.
+
   function checkEmail(value) {
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (value === '') return 'Please enter your email address.';
     if (!pattern.test(value)) return 'This email looks incomplete. Use a format like name@example.com.';
     return '';
   }
+  // Açıklama: E-posta adresinin boş olup olmadığını ve doğru formatta yazılıp yazılmadığını kontrol eder.
+  // Regex kuralı sayesinde @ işareti ve nokta gibi gerekli karakterleri kontrol eder.
+
   function checkMessage(value) {
     if (value === '') return 'Please write a short message.';
     if (value.length < 10) return 'Your message is too short. Please write at least 10 characters.';
     return '';
   }
+  // Açıklama: Mesaj alanının boş olup olmadığını ve en az 10 karakter içerip içermediğini kontrol eder.
 
   function checkConsent(checked) {
     if (!checked) return 'Please tick the box to confirm you read the privacy notice.';
     return '';
   }
+  // Açıklama: Gizlilik bildirimi kutusunun işaretlenip işaretlenmediğini kontrol eder.
+  // İşaretlenmemişse uyarı mesajı döndürür.
 
   const fields = [
     { input: nameInput, check: checkName },
@@ -82,6 +93,8 @@ function initFormValidation() {
   function readValue(f) {
     return f.isCheckbox ? f.input.checked : f.input.value.trim();
   }
+  // Açıklama: Alanın checkbox olup olmadığına bakarak değerini okur.
+  // Checkbox için checked, diğer alanlar için yazılan metni alır.
 
   // Her alanın altına bir hata kutusu ekle
   fields.forEach(function (f) {
@@ -95,6 +108,8 @@ function initFormValidation() {
     f.input.classList.toggle('invalid', message !== '');
     f.input.setAttribute('aria-invalid', message !== '' ? 'true' : 'false');
   }
+  // Açıklama: Hata mesajını ilgili alanın altına yazar ve hatalı alanı belirgin hale getirir.
+  // textContent kullandığı için girilen metin HTML kodu olarak çalışmaz.
 
   fields.forEach(function (f) {
     f.input.addEventListener(f.isCheckbox ? 'change' : 'input', function () {
@@ -175,6 +190,8 @@ function initDiceRoller() {
 // Açıklama: Zar butonuna her bastığımda 1 ile 20 arasında rastgele bir sayı gelir.
 // Kaç kere zar attığımı da sayar ve gelen sayıya göre farklı bir mesaj gösterir.
 
+// Açıklama: Sayfanın tamamen yüklenmesini bekler ve ardından
+// tema değiştirme, form kontrolü ve zar atma fonksiyonlarını başlatır.
 document.addEventListener('DOMContentLoaded', function () {
   initThemeToggle();
   initFormValidation();
