@@ -113,3 +113,39 @@ button:hover { background: var(--text); }
   .card .meta { margin-bottom: .4rem; }
   form { padding: 1.2rem; }
 }
+
+/* ===== Assignment 6: dark mode + interactions ===== */
+body.dark {
+  --bg: #14161a;
+  --surface: #1e2228;
+  --text: #ecebe7;
+  --muted: #b4afa6;
+  --accent: #4fd1c5;
+  --line: #343a42;
+  --accent-2: #ff7b6b;
+  --on-accent: #0b0d10;
+}
+body.dark .card-sound { --card-color: #b794f4; }
+body.dark .card-testing { --card-color: #e0a73a; }
+body.dark .card-jam { --card-color: #ff7b6b; }
+
+.theme-toggle {
+  margin-top: 0;
+  padding: .45rem .9rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: .85rem;
+  border-radius: 999px;
+}
+.theme-toggle:hover { background: var(--accent); color: var(--on-accent); }
+
+.field-error { display: block; min-height: 1.2em; color: var(--accent-2); font-size: .85rem; margin-top: .25rem; }
+input.invalid, textarea.invalid { border: 2px solid var(--accent-2); }
+#form-status { margin: 1rem 0 0; font-weight: 700; }
+#form-status.status-ok { color: var(--accent); }
+#form-status.status-error { color: var(--accent-2); }
+
+#dice-box { text-align: center; }
+#dice-box button { margin-top: .5rem; padding: .8rem 1.4rem; }
+#dice-result { min-height: 1.7em; font-size: 1.1rem; }
