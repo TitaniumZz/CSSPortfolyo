@@ -1,8 +1,10 @@
 # Digital Business Card - Lalin İpek Ersoy
 
-
-- `index.html` - page structure (semantic HTML, labeled contact form)
-- `style.css` - light theme, flexbox/grid layout, responsive `@media` rules
+- `index.html` - page structure (semantic HTML, labeled contact form with privacy notice and consent checkbox)
+- `style.css` - light and dark theme (CSS variables), flexbox/grid layout, responsive `@media` rules
+- `script.js` - three interactions: dark/light mode button, contact form validation, D20 dice roller
 - `images/` - profile photo
 
-Built with an AI-generated first version (Claude), then modified and checked by me. See the PDF submission for the change list, accessibility table and prompt log.
+Assignment 6 (GEP1316): JavaScript interactions and a security/privacy review. The form does not send or store any data, and user input is written to the page with `textContent` (not `innerHTML`).
+
+Built with help from Claude, then reviewed, tested and modified by me. See the PDF submission for the security review, prompt log and AI declaration.

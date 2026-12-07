@@ -115,7 +115,7 @@ button:hover { background: var(--text); }
 }
 
 /* ===== Assignment 6: dark mode + interactions ===== */
-body.dark {
+html.dark, body.dark {
   --bg: #14161a;
   --surface: #1e2228;
   --text: #ecebe7;
@@ -125,9 +125,9 @@ body.dark {
   --accent-2: #ff7b6b;
   --on-accent: #0b0d10;
 }
-body.dark .card-sound { --card-color: #b794f4; }
-body.dark .card-testing { --card-color: #e0a73a; }
-body.dark .card-jam { --card-color: #ff7b6b; }
+html.dark .card-sound { --card-color: #b794f4; }
+html.dark .card-testing { --card-color: #e0a73a; }
+html.dark .card-jam { --card-color: #ff7b6b; }
 
 .theme-toggle {
   margin-top: 0;
@@ -149,3 +149,13 @@ input.invalid, textarea.invalid { border: 2px solid var(--accent-2); }
 #dice-box { text-align: center; }
 #dice-box button { margin-top: .5rem; padding: .8rem 1.4rem; }
 #dice-result { min-height: 1.7em; font-size: 1.1rem; }
+
+.privacy-note { margin: 1.25rem 0 0; font-size: .85rem; color: var(--muted); }
+.consent { display: flex; align-items: center; gap: .6rem; margin-top: .75rem; }
+.consent input { margin: 0; }
+
+/* Chrome autofill: keep the field colors consistent in dark mode */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  -webkit-text-fill-color: var(--text);
+}

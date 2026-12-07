@@ -21,6 +21,7 @@ function initThemeToggle() {
   } catch (e) { /* localStorage kapalıysa varsayılanı kullan */ }
 
   function applyTheme() {
+    document.documentElement.classList.toggle('dark', isDark);
     document.body.classList.toggle('dark', isDark);
     button.textContent = isDark ? '☀ Light mode' : '☾ Dark mode';
     button.setAttribute('aria-pressed', String(isDark));
@@ -41,6 +42,7 @@ function initFormValidation() {
   const nameInput = document.getElementById('name');
   const emailInput = document.getElementById('email');
   const messageInput = document.getElementById('message');
+  const consentInput = document.getElementById('consent');
   const status = document.createElement('p');
   status.id = 'form-status';
   status.setAttribute('role', 'alert');
@@ -63,17 +65,27 @@ function initFormValidation() {
     return '';
   }
 
+  function checkConsent(checked) {
+    if (!checked) return 'Please tick the box to confirm you read the privacy notice.';
+    return '';
+  }
+
   const fields = [
     { input: nameInput, check: checkName },
     { input: emailInput, check: checkEmail },
-    { input: messageInput, check: checkMessage }
+    { input: messageInput, check: checkMessage },
+    { input: consentInput, check: checkConsent, isCheckbox: true }
   ];
+
+  function readValue(f) {
+    return f.isCheckbox ? f.input.checked : f.input.value.trim();
+  }
 
   // Her alanın altına bir hata kutusu ekle
   fields.forEach(function (f) {
     f.box = document.createElement('small');
     f.box.className = 'field-error';
-    f.input.insertAdjacentElement('afterend', f.box);
+    (f.isCheckbox ? f.input.parentElement : f.input).insertAdjacentElement('afterend', f.box);
   });
 
   function showError(f, message) {
@@ -83,8 +95,8 @@ function initFormValidation() {
   }
 
   fields.forEach(function (f) {
-    f.input.addEventListener('input', function () {
-      showError(f, f.check(f.input.value.trim()));
+    f.input.addEventListener(f.isCheckbox ? 'change' : 'input', function () {
+      showError(f, f.check(readValue(f)));
       status.textContent = '';
     });
   });
@@ -95,7 +107,7 @@ function initFormValidation() {
     let firstInvalid = null;
 
     fields.forEach(function (f) {
-      const message = f.check(f.input.value.trim());
+      const message = f.check(readValue(f));
       showError(f, message);
       if (message !== '') {
         allValid = false;
